@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - G.S.A Auto</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/search.css">
+</head>
+
+<body>
+    <header>
+        <a href="../index.html"><img class="logo1" src="../img/logo.png" alt="G.S.A Auto logo" style="width:70px; height:auto;"></a>
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="../auxiliares-nav-1/produto.html">Produtos</a></li>
+                <li><a href="../auxiliares-nav-1/sobre.html">Sobre</a></li>
+            </ul>
+            <div class="nav-2">
+                <a href="#" data-open><img src="../img/lupa.svg" alt="Pesquisar"></a>
+                <a href="favorito.html"><img src="../img/favorito.svg" alt="favorito"></a>
+                <a href="#"><img src="../img/carrinho.svg" alt="Carrinho" class="active"></a>
+                <a href="../auxiliares-nav-1/Login e Cadastro/login.html"><img src="../img/usuario.svg" alt="Acessar conta"></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Carrinho de Compras</h1>
+        <div class="carrinho-container">
+            <p>Você tem <span id="item-count">0</span> item(s) no seu carrinho.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="carrinho-items">
+                    <!-- Os itens do carrinho serão inseridos aqui via JavaScript -->
+                </tbody>
+            </table>
+            <div class="carrinho-total">
+                <p>Total: <span id="total-price">R$ 0,00</span></p>
+                <button id="finalizar-compra">Finalizar Compra</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 G.S.A Performance. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/index.js"></script>
+</body>
+
+</html>

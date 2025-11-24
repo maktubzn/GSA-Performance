@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Produtos - G.S.A Auto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/search.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #07060a;
+            --card: #0f1114;
+            --muted: #a9c0df;
+            --accent: #d32f2f;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        html,
+        body {
+            height: 100vh auto;
+            /* margin-bottom: 10vh; */
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            /* background: linear-gradient(180deg, var(--bg), #020205); */
+            background:url(/img/pexels-kristian-bechthold-1637512568-27894823_vb.webp);
+            /* background-attachment: fixed; */
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: black;
+            color: #fff;
+        }
+
+        main {
+            padding-top: 100px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 1.25rem 1rem 0.6rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: #ffffffe8;
+            margin: 0 0 1rem 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            padding: 0 1rem 3rem;
+        }
+
+        @media (max-width:1200px) {
+            .container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width:900px) {
+            .container {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 0 0.75rem 2rem;
+            }
+        }
+
+        @media (max-width:600px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 0.5rem 2rem;
+            }
+        }
+
+        @media (max-width:400px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, #0a0a0c, #050506);
+            border: 1px solid rgba(255, 56, 56, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .16s, box-shadow .16s, border-color .16s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(211, 47, 47, 0.18);
+            border-color: rgba(211, 47, 47, 0.25);
+        }
+
+        .card-media {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #050506;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            position: relative;
+        }
+
+        /* botão favorito sobre a imagem */
+        .fav-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            display: inline-grid;
+            place-items: center;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            cursor: pointer;
+            transition: transform .14s, background .14s;
+            z-index: 6;
+        }
+
+        .fav-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .fav-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.2;
+        }
+
+        .fav-btn.fav {
+            background: rgba(211, 47, 47, 0.95);
+        }
+
+        .fav-btn.fav svg {
+            fill: #fff;
+            stroke: none;
+        }
+
+        /* snackbar simples */
+        #snackbar {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            background: rgba(17, 24, 39, 0.95);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+            z-index: 9999;
+        }
+
+        #snackbar.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-6px);
+            pointer-events: auto;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-body {
+            padding: 0.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .code {
+            font-size: 0.65rem;
+            color: rgba(169, 192, 223, 0.7);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: #fff;
+            line-height: 1.05;
+            font-weight: 600;
+        }
+
+        .desc {
+            font-size: 0.8rem;
+            color: rgba(169, 192, 223, 0.75);
+            line-height: 1.15;
+            margin-top: 1px;
+            flex: 1;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 3px;
+            gap: 0.5rem;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .stock {
+            font-size: 0.75rem;
+            color: rgba(169, 192, 223, 0.6);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.35rem;
+            margin-top: 5px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 6px 6px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #07102a;
+            background: var(--accent);
+            transition: all .2s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: #cfe3ff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn.secondary:hover {
+            background: rgba(79, 70, 229, 0.08);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* aqui é o modal */
+        .modal-panel {
+            position: relative;
+            width: min(750px, 90%);
+            max-height: 80vh;
+            overflow: auto;
+            background: linear-gradient(180deg, #0a0a0c, #050506);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(211, 47, 47, 0.12);
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 0.8rem;
+            top: 0.8rem;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .modal-product-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(211, 47, 47, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .modal-header {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-info h2 {
+            font-size: 1.35rem;
+            margin: 0;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .modal-section {
+            margin: 0.8rem 0;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .modal-section:last-child {
+            border-bottom: none;
+        }
+
+        .modal-section h4 {
+            margin: 0 0 0.4rem 0;
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .modal-section p {
+            margin: 0;
+            color: #cbd7ea;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width:900px) {
+            .container {
+                padding: 0 0.75rem 2rem;
+            }
+        }
+
+        @media (max-width:480px) {
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                padding: 0 0.5rem 2rem;
+            }
+
+            .card-media {
+                height: 100px;
+            }
+
+            .modal-panel {
+                padding: 1rem;
+            }
+        }
+
+        .modal-panel {
+            width: min(750px, 90%);
+            max-height: 80vh;
+            padding: 1.5rem;
+        }
+
+        .modal-product-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 8px;
+            border: 1px solid rgba(211, 47, 47, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .modal-panel {
+                width: min(95vw, 450px);
+                padding: 1rem;
+            }
+
+            .modal-product-image {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+
+        .finmsg {
+            text-align: center;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            color: #bbb;
+            font-size: 1.2rem;
+            padding: 15px;
+            border-radius: 30px;
+            /* margin-top: 3%; */
+            margin-right: 20%;
+            margin-left: 20%;
+            /* padding: 15px; */
+        }
+
+        .finmsg:hover {
+            /* transform: scale(1.05); */
+            /* transition: all 0.3s ease; */
+            /* text-decoration-color: var(--accent); deu certo nao slk */
+            background-color: rgba(211, 47, 47, 0.25);
+            cursor: pointer;
+            color: #fff;
+            /* padding: 20px; */
+        }
+
+        @media (max-width: 600px) {
+
+            .finmsg {
+                text-align: center;
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+                color: #bbb;
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+
+            .finmsg:hover {
+                transition: all 0.3s ease;
+                margin-right: 10%;
+                margin-left: 10%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="../index.html"><img class="logo1" src="../img/logo.png" alt="Logotipo G.S.A Auto"
+                style="width:84px;height:auto; position:absolute; margin-bottom: -10%;"></a>
+        <nav>
+            <ul class="menu" style="font-family: 'Poppins', sans-serif;">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="#">Produtos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+            <div class="nav-2">
+                <a href="#" data-open><img src="../img/lupa.svg" alt="Pesquisar"></a>
+                <a href="../auxiliares-nav-2/favorito.html"><img src="../img/favorito.svg" alt="Favoritos"></a>
+                <a href="../auxiliares-nav-2/carrinho.html"><img src="../img/carrinho.svg" alt="Carrinho"></a>
+                <a href="Login e Cadastro/login.html"><img src="../img/usuario.svg" alt="Conta"></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="page-title">Peças esportivas em destaque</h2>
+
+        <section class="container" aria-label="Catálogo de produtos">
+            <!-- LEVES -->
+            <article class="card">
+                <div class="card-media"><img src="../img/filtro-kn.jpg" alt="Filtro de ar esportivo K&N"></div>
+                <div class="card-body">
+                    <div class="code">GSA-M01</div>
+                    <div class="title">Filtro de ar esportivo K&N</div>
+                    <div class="desc">Mais fluxo e resposta no acelerador.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 380,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Em estoque</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M01">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/velas-ngk.jpg" alt="Velas Iridium NGK"></div>
+                <div class="card-body">
+                    <div class="code">GSA-M02</div>
+                    <div class="title">Velas Iridium NGK (jogo)</div>
+                    <div class="desc">Ignição forte, consumo controlado.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 240,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Jogo c/4</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M02"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/escapamento-gsa.jpg" alt="Escapamento Inox GSA Flow"></div>
+                <div class="card-body">
+                    <div class="code">GSA-M03</div>
+                    <div class="title">Escapamento Inox GSA Flow</div>
+                    <div class="desc">Ronco esportivo com ganho de fluxo.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.290,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Peça única</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M03"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/chip-ecu.jpg" alt="Chip ECU PowerBoost"></div>
+                <div class="card-body">
+                    <div class="code">GSA-M04</div>
+                    <div class="title">Chip ECU PowerBoost</div>
+                    <div class="desc">Ganho plug-and-play de potência.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 890,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Instalação recomendada</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M04"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/kit-turbo.jpg" alt="Kit Turbo GT2860"></div>
+                <div class="card-body">
+                    <div class="code">GSA-M05</div>
+                    <div class="title">Kit Turbo GT2860</div>
+                    <div class="desc">Turbo completo pra quem quer pegar a pista.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 6.900,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Tempo: 5 dias</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M05"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/radiador-racing.jpg" alt="Radiador Alumínio Racing" id="leve">
+                </div>
+                <div class="card-body">
+                    <div class="code">GSA-M06</div>
+                    <div class="title">Radiador Alumínio Racing</div>
+                    <div class="desc">Troca térmica rápida pra uso pesado e pista.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 780,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Pronto pra envio</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-M06"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/molas-eibach.jpg" alt="Molas Eibach Pro-Kit"></div>
+                <div class="card-body">
+                    <div class="code">GSA-S01</div>
+                    <div class="title">Molas esportivas Eibach</div>
+                    <div class="desc">Rebaixamento controlado sem perder conforto.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.100,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Kit</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-S01"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/coilover.webp" alt="Coilover GSA TrackLine"></div>
+                <div class="card-body">
+                    <div class="code">GSA-S02</div>
+                    <div class="title">Coilover ajustável GSA</div>
+                    <div class="desc">Altura e rigidez ajustáveis — street/track.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 3.700,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Par</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-S02"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/buchas-powerflex.jpg" alt="Buchas PU Powerflex"></div>
+                <div class="card-body">
+                    <div class="code">GSA-S03</div>
+                    <div class="title">Buchas PU Powerflex GSA</div>
+                    <div class="desc">Maior durabilidade e firmeza em curvas.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 480,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unidade</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-S03"
+                            type="button">Info</button><a class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/discos-brembo.jpg" alt="Discos Brembo"></div>
+                <div class="card-body">
+                    <div class="code">GSA-F01</div>
+                    <div class="title">Discos ventilados Brembo</div>
+                    <div class="desc">Frenagem consistente e alta dissipação.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.250,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Par</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-F01"
+                            type="button">Info</button><a class="btn" href="/index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/amortecedor-bilstein.webp" alt="Amortecedor Bilstein B4"></div>
+                <div class="card-body">
+                    <div class="code">GSA-L11</div>
+                    <div class="title">Amortecedor Bilstein B4</div>
+                    <div class="desc">Conforto e controle para street.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 580,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-L11">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/pneu-michelin.webp" alt="Pneu Michelin"></div>
+                <div class="card-body">
+                    <div class="code">GSA-L12</div>
+                    <div class="title">Pneu Esportivo Michelin</div>
+                    <div class="desc">Aderência e performance.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 450,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-L12">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/correia-conti.webp" alt="Correia Conti"></div>
+                <div class="card-body">
+                    <div class="code">GSA-L13</div>
+                    <div class="title">Correia Dentada Conti</div>
+                    <div class="desc">Sincronismo perfeito.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 280,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Padrão</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-L13">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/bateria-heliar.webp" alt="Bateria Heliar 60Ah"></div>
+                <div class="card-body">
+                    <div class="code">GSA-L14</div>
+                    <div class="title">Bateria Heliar 60Ah</div>
+                    <div class="desc">Partidas confiáveis.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 390,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">12 meses</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-L14">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/oleo-castrol.webp" alt="Óleo Castrol 5L"></div>
+                <div class="card-body">
+                    <div class="code">GSA-L15</div>
+                    <div class="title">Óleo Motor Castrol Synthetic 5L</div>
+                    <div class="desc">Proteção máxima.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 220,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">5L</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-L15">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+
+            <!-- AGRÍCOLAS (webp) -->
+            <article class="card">
+                <div class="card-media"><img src="../img/correia-agricola.webp" alt="Correia Agrícola"></div>
+                <div class="card-body">
+                    <div class="code">GSA-A01</div>
+                    <div class="title">Correia de Transmissão Agrícola</div>
+                    <div class="desc">Para colheitadeiras e tratores.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 750,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Rolo</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-A01">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/filtro-hidraulico.webp" alt="Filtro Hidráulico"></div>
+                <div class="card-body">
+                    <div class="code">GSA-A02</div>
+                    <div class="title">Filtro Hidráulico Industrial</div>
+                    <div class="desc">Máxima filtragem.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 520,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-A02">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/rolamento-agricola.webp" alt="Rolamento Agrícola" id="agric">
+                </div>
+                <div class="card-body">
+                    <div class="code">GSA-A03</div>
+                    <div class="title">Rolamento de Roda Agrícola</div>
+                    <div class="desc">Resistência extrema.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 380,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-A03">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/corrente-pesada.webp" alt="Corrente Pesada"></div>
+                <div class="card-body">
+                    <div class="code">GSA-A04</div>
+                    <div class="title">Corrente de Acionamento Pesada</div>
+                    <div class="desc">Para máquinas potentes.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 950,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Metro</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-A04">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/correia-serpentina.webp" alt="Correia Serpentina"></div>
+                <div class="card-body">
+                    <div class="code">GSA-A05</div>
+                    <div class="title">Correia Serpentina Agropecuária</div>
+                    <div class="desc">Soluções múltiplas.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 450,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Sob medida</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-A05">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+
+            <!-- PESADOS (webp) -->
+            <article class="card">
+                <div class="card-media"><img src="../img/filtro-ar-cummins.webp" alt="Filtro Ar Cummins"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P01</div>
+                    <div class="title">Filtro de Ar Pesado Cummins</div>
+                    <div class="desc">Filtração profissional pra diesel.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.080,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P01">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/oleo-shell-rimula.webp" alt="Óleo Rimula 20L" id="pesad"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P02</div>
+                    <div class="title">Óleo Pesado Shell Rimula R6 20L</div>
+                    <div class="desc">Proteção total pra motores de carga.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 720,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">20L</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P02">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/kit freio e disco pesado GSA-P03.webp" alt="Kit Disco e Pastilha"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P03</div>
+                    <div class="title">Kit Disco + Pastilha de Freio</div>
+                    <div class="desc">Kit completo — verificar compatibilidade.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 289,90</div>
+                        <div style="color:var(--muted);font-size:.82rem">Kit completo</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P03">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/correia-trapezoidal.webp" alt="Correia Trapezoidal"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P04</div>
+                    <div class="title">Correia Trapezoidal XL Pesada</div>
+                    <div class="desc">Transmissão sem falhas.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 780,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Sob medida</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P04">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/mancal-scania.webp" alt="Mancal Scania"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P05</div>
+                    <div class="title">Mancal Frontal Scania</div>
+                    <div class="desc">Componente genuíno Scania R440.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.850,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P05">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/disco-embreagem-pesado.webp" alt="Disco Embreagem"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P06</div>
+                    <div class="title">Disco de Embreagem Pesado</div>
+                    <div class="desc">Embreagem dura pra caminhões.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.650,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P06">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/bateria-moura.webp" alt="Bateria Moura 150Ah"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P07</div>
+                    <div class="title">Bateria Pesada Moura 150Ah</div>
+                    <div class="desc">Potência pra caminhões 24V.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.050,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">24 meses garantia</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P07">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/cilindro-hidraulico.webp" alt="Cilindro Hidráulico"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P08</div>
+                    <div class="title">Cilindro Hidráulico 5T</div>
+                    <div class="desc">Força hidráulica pra caçambas.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 2.450,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Unitário</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P08">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/correia-dentada-pesada.webp" alt="Correia Dentada Pesada">
+                </div>
+                <div class="card-body">
+                    <div class="code">GSA-P09</div>
+                    <div class="title">Correia de Transmissão Dentada</div>
+                    <div class="desc">Sincronismo para sistemas pesados.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 1.280,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Sob especificação</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P09">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-media"><img src="../img/roda-direcional.webp" alt="Roda Direcional"></div>
+                <div class="card-body">
+                    <div class="code">GSA-P10</div>
+                    <div class="title">Roda Direcional Pesada 17.5"</div>
+                    <div class="desc">Direção confiável pra longas rotas.</div>
+                    <div class="price-row">
+                        <div class="price">R$ 2.900,00</div>
+                        <div style="color:var(--muted);font-size:.82rem">Com pneu</div>
+                    </div>
+                    <div class="actions"><button class="btn secondary info-btn" data-code="GSA-P10">Info</button><a
+                            class="btn" href="../index.html">Comprar</a></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- aqui é o modal -->
+    <div id="modal-produto" class="modal" aria-hidden="true" role="dialog" aria-labelledby="titulo-modal"
+        aria-modal="true">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-panel" role="document" tabindex="-1">
+            <button class="modal-close" aria-label="Fechar">×</button>
+
+            <div class="modal-header">
+                <img id="imagem-modal" src="" alt="" class="modal-product-image">
+                <div class="modal-info">
+                    <h2 id="titulo-modal">Título</h2>
+                    <span id="codigo-modal" class="muted">Código</span>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h4>Compatibilidade</h4>
+                <p id="compatibilidade-modal">—</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Dimensões & Peso</h4>
+                <p id="dimensoes-modal">—</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Tipo de Encaixe</h4>
+                <p id="encaixe-modal">—</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Embalagem & Envio</h4>
+                <p id="envio-modal">—</p>
+            </div>
+            <div class="actions">
+                <!-- <button class="btn secondary info-btn" data-code="GSA-F01" type="button">Info</button> -->
+                <!-- o style do botão ta dentro dele professor -->
+                <a class="btn" href="../index.html"
+                    style=" text-align: center;font-size: 20px; margin-left: 6%; margin-right: 6%;  padding: 12px;">Comprar</a>
+                <a href="/index.html"><button class="btn secondary" style="font-size:16px;padding:12px;text-decoration: none;">Adicionar ao carrinho</button></a>
+            </div>
+        </div>
+    </div>
+    <div class="modal-bg" data-modal>
+        <div class="modal-box">
+            <a href="produto.html"><button class="close" data-close >&times;</button></a>
+            <div class="modal-title">O que voce deseja?</div>
+            <div class="search-area">
+                <input type="search" id="search-input" placeholder="Buscar peça...">
+                <button id="search-btn">OK</button>
+            </div>
+            <div id="results"></div>
+
+        </div>
+    </div>
+
+
+    <h1 class="finmsg">Aqui tera espaço para mais produtos</h1>
+
+    <div id="snackbar" aria-live="polite"></div>
+
+    <footer style="padding:2rem 0;text-align:center;color:#9aa6c6">© 2025 G.S.A Performance. Todos os direitos
+        reservados.
+    </footer>
+
+    <script src="produto.js" defer></script>
+    <script src="/index.js"></script>
+</body>
+
+</html>

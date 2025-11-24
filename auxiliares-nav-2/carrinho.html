@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carrinho — G.S.A Performance</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --text: #ffffff;
+            --muted: #ffffffad;
+            --accent: #0f172a
+            --button-bg: #ffffffce;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Arial
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:url(/img/carrinho-favotio-bg.webp);
+            background-position: center;
+            background-size: cover;
+            background-repeat:no-repeat ;
+            padding: 24px;
+            color: var(--text)
+        }
+
+        .back {
+            position: fixed;
+            left: 16px;
+            top: 16px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .95rem
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 820px;
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid #ececec;
+            background: #00051fb6;
+            text-align: left
+        }
+
+        .area {
+            display: flex;
+            gap: 20px;
+            align-items: center
+        }
+
+        .icon {
+            width: 88px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: #ffffff42;
+            border: 1px solid #eee
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            margin-bottom: 6px
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #e6e6e6;
+            color: #fff;
+            background: var(--button-bg);
+            font-size: .95rem
+        }
+
+        .btn.ghost {
+            background: var(--button-bg);
+            color: #fff;
+            border: 1px solid #e6e6e6
+        }
+
+        @media (max-width: 640px) {
+            .area {
+                flex-direction: column;
+                text-align: center
+            }
+        }
+    </style>
+</head>
+
+<body>
+        <a class="back" href="../../index.html"><img src="/img/icons8-voltar-48.png"></a>
+
+
+    <main class="panel" role="main" aria-label="Carrinho">
+        <div class="area">
+            <div class="icon" aria-hidden="true">
+                <!-- carrinho simples -->
+                <img src="/img/carrinho.svg" alt="carrinho">
+            </div>
+
+            <div>
+                <h1>Seu carrinho está vazio</h1>
+                <p>Adicione produtos ao carrinho para prosseguir com a compra.</p>
+                <div class="actions" role="group" aria-label="Ações do carrinho">
+                    <a class="btn" href="../auxiliares-nav-1/produto.html">Ver produtos</a>
+                    <a class="btn ghost" href="favorito.html">Ver favoritos</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
