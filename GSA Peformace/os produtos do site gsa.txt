@@ -1,0 +1,28 @@
+aqui e os produtos  e seus arquivos professor
+
+
+LEVES (5):
+1. amortecedor-bilstein.webp
+2. pneu-michelin.webp
+3. correia-conti.webp
+4. bateria-heliar.webp
+5. oleo-castrol.webp
+
+AGRÍCOLAS (5):
+6. correia-agricola.webp
+7. filtro-hidraulico.webp
+8. rolamento-agricola.webp
+9. corrente-pesada.webp
+10. correia-serpentina.webp
+
+PESADOS (10):
+11. filtro-ar-cummins.webp
+12. oleo-shell-rimula.webp
+13. pastilha-freio-pesada.webp
+14. correia-trapezoidal.webp
+15. mancal-scania.webp
+16. disco-embreagem-pesado.webp
+17. bateria-moura.webp
+18. cilindro-hidraulico.webp
+19. correia-dentada-pesada.webp
+20. roda-direcional.webp
